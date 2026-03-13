@@ -14,14 +14,14 @@ export async function createPlaylist(name, description, userId) {
   return playlist;
 }
 
-export async function getPlaylists() {
-  const sql = `
-  SELECT *
-  FROM playlists
-  `;
-  const { rows: playlists } = await db.query(sql);
-  return playlists;
-}
+// export async function getPlaylists() {
+//   const sql = `
+//   SELECT *
+//   FROM playlists
+//   `;
+//   const { rows: playlists } = await db.query(sql);
+//   return playlists;
+// }
 
 export async function getPlaylistById(id) {
   const sql = `
@@ -32,5 +32,14 @@ export async function getPlaylistById(id) {
   const {
     rows: [playlist],
   } = await db.query(sql, [id]);
+  return playlist;
+}
+
+export async function getPlaylistByUserID(id){
+  const text = `
+  SELECT * FROM playlists
+  WHERE user_id = $1`;
+
+  const { rows: [playlist] } = await db.query(text,[id]);
   return playlist;
 }
