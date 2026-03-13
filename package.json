@@ -6,7 +6,7 @@
   },
   "scripts": {
     "start": "node --env-file=.env server.js",
-    "dev": "node --watch --env-file=.env server.js",
+    "dev": "nodemon --env-file=.env server.js",
     "test": "vitest",
     "db:schema": "psql -d jukebox_pro -f db/schema.sql",
     "db:seed": "node --env-file=.env db/seed.js",
@@ -17,6 +17,7 @@
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
     "morgan": "^1.10.0",
+    "nodemon": "^3.1.14",
     "pg": "^8.14.1"
   },
   "devDependencies": {
