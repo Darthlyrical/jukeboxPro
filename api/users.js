@@ -12,7 +12,6 @@ router.post('/register', requireBody(['username', 'password']),
     async (req, res) => {
         const { username, password } = req.body;
         const user = await createUser(username, password);
-        console.log('users api route',user)
         const token = createToken({ id: user.id });
         res.status(201).send(token);
     })

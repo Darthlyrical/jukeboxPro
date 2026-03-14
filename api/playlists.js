@@ -5,7 +5,7 @@ export default router;
 import {
   createPlaylist,
   getPlaylistById,
-  getPlaylistByUserID
+  getPlaylistByUserID, 
 } from "#db/queries/playlists";
 import { createPlaylistTrack } from "#db/queries/playlists_tracks";
 import { getTracksByPlaylistId } from "#db/queries/tracks";
@@ -38,7 +38,7 @@ router.param("id", async (req, res, next, id) => {
   next();
 });
 
-router.get("/:id", (req, res, next) => {
+router.get("/:id", (req, res) => {
   // console.log(req)
   if(req.playlist.user_id !== req.user.id){
     return res.status(403).send('You trippen. You do not own this.')
@@ -49,18 +49,21 @@ router.get("/:id", (req, res, next) => {
 });
 
 router.get("/:id/tracks", async (req, res) => {
+  if(req.playlist.user_id !== req.user.id){
+    return res.status(403).send('You trippen. You do not own this.')
+  }
   const tracks = await getTracksByPlaylistId(req.playlist.id);
   
-  // console.log(tracks)
+  console.log(tracks)
   res.send(tracks);
 });
 
-router.post("/:id/tracks", async (req, res) => {
-  if (!req.body) return res.status(400).send("Request body is required.");
-
-  const { trackId } = req.body;
-  if (!trackId) return res.status(400).send("Request body requires: trackId");
-
-  const playlistTrack = await createPlaylistTrack(req.playlist.id, trackId);
+router.post("/:id/tracks", requireBody([ 'trackId' ]),
+async (req, res) => {
+  if(req.playlist.user_id !== req.user.id){
+    return res.status(403).send('You trippen. You do not own this.')
+  }
+  
+  const playlistTrack = await createPlaylistTrack(req.playlist.id, req.body.trackId);
   res.status(201).send(playlistTrack);
 });
