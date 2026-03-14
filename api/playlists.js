@@ -16,7 +16,7 @@ import requireBody from "#middleware/requireBody";
 router.use(requireUser);
 
 router.get("/", async (req, res) => {
-  const playlists = await getPlaylistById(req.user.id);
+  const playlists = await getPlaylistByUserID(req.user.id);
   res.send(playlists);
 });
 
@@ -38,12 +38,20 @@ router.param("id", async (req, res, next, id) => {
   next();
 });
 
-router.get("/:id", (req, res) => {
+router.get("/:id", (req, res, next) => {
+  // console.log(req)
+  if(req.playlist.user_id !== req.user.id){
+    return res.status(403).send('You trippen. You do not own this.')
+  }
   res.send(req.playlist);
+  
+
 });
 
 router.get("/:id/tracks", async (req, res) => {
   const tracks = await getTracksByPlaylistId(req.playlist.id);
+  
+  // console.log(tracks)
   res.send(tracks);
 });
 

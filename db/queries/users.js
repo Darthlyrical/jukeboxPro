@@ -6,11 +6,9 @@ export async function createUser(username, password){
     INSERT INTO users(username, password)
     VALUES($1,$2)
     RETURNING *`;
-    console.log(password)
 
     const hashedPassword = await bcrypt.hash(password , 10);
     const { rows:[user] } = await db.query(text, [username, hashedPassword]);
-    console.log(user)
     return user;
 }
 
